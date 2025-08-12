@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع الخدمات</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            font-size: 24px;
+        }
+        form {
+            background: white;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            text-align: right;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    موقع تقديم الخدمات
+</header>
+
+<form action="mailto:boufadinamohamedzakaria@gmail.com" method="post" enctype="text/plain">
+    <label>اختر الخدمة المطلوبة:</label>
+    <select name="الخدمة" id="service" onchange="toggleExtraFields()">
+        <option value="كتابة">خدمة الكتابة</option>
+        <option value="تصحيح">خدمة التصحيح والتدقيق</option>
+        <option value="بحث">خدمة إنجاز البحوث</option>
+        <option value="مذكرة">خدمة إنجاز المذكرات</option>
+    </select>
+
+    <div id="researchTitle" style="display:none;">
+        <label>عنوان البحث:</label>
+        <input type="text" name="عنوان البحث">
+    </div>
+
+    <div id="thesisDetails" style="display:none;">
+        <label>عنوان مذكرة التخرج:</label>
+        <input type="text" name="عنوان المذكرة">
+        <label>تفاصيل إضافية:</label>
+        <textarea name="تفاصيل المذكرة"></textarea>
+    </div>
+
+    <label>اسمك:</label>
+    <input type="text" name="الاسم" required>
+
+    <label>البريد الإلكتروني أو رقم الهاتف للتواصل:</label>
+    <input type="text" name="وسيلة التواصل" required>
+
+    <label>ملاحظات إضافية:</label>
+    <textarea name="ملاحظات"></textarea>
+
+    <button type="submit">إرسال الطلب</button>
+</form>
+
+<script>
+    function toggleExtraFields() {
+        var service = document.getElementById("service").value;
+        document.getElementById("researchTitle").style.display = (service === "بحث") ? "block" : "none";
+        document.getElementById("thesisDetails").style.display = (service === "مذكرة") ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>
